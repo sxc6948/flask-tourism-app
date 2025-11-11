@@ -431,6 +431,10 @@ def add_room_type():
     flash('房间类型添加成功!', 'success')
     return redirect(url_for('admin_room_types'))
 
+# 404 错误处理 - 页面未找到
+@app.errorhandler(404)
+def page_not_found(error):
+    return render_template('404.html'), 404
 
 if __name__ == '__main__':
     app.run(debug=True)
